@@ -12,7 +12,7 @@ using SistemaControlServiciosLimpieza.Infrastructure;
 namespace SistemaControlServiciosLimpieza.Infrastructure.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261114035733_Init")]
+    [Migration("20261123072551_Init")]
     partial class Init
     {
         /// <inheritdoc />
@@ -39,19 +39,19 @@ namespace SistemaControlServiciosLimpieza.Infrastructure.Migrations
                     b.Property<int>("EmpleadoId")
                         .HasColumnType("int");
 
-                    b.Property<int>("ServicioId")
-                        .HasColumnType("int");
-
                     b.Property<string>("Status")
                         .IsRequired()
                         .HasMaxLength(30)
                         .HasColumnType("nvarchar(30)");
 
+                    b.Property<int>("TrabajoId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("EmpleadoId");
 
-                    b.HasIndex("ServicioId");
+                    b.HasIndex("TrabajoId");
 
                     b.ToTable("Asignaciones");
                 });
@@ -126,19 +126,45 @@ namespace SistemaControlServiciosLimpieza.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("ClienteId")
-                        .HasColumnType("int");
-
-                    b.Property<decimal>("Cost")
+                    b.Property<decimal>("BasePrice")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
 
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
+                    b.HasKey("Id");
+
+                    b.ToTable("Servicios");
+                });
+
+            modelBuilder.Entity("SistemaControlServiciosLimpieza.Domain.Entities.Trabajo", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ClienteId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Cost")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<DateTime>("ServiceDate")
                         .HasColumnType("datetime2");
+
+                    b.Property<int>("ServicioId")
+                        .HasColumnType("int");
 
                     b.Property<string>("Status")
                         .IsRequired()
@@ -149,7 +175,9 @@ namespace SistemaControlServiciosLimpieza.Infrastructure.Migrations
 
                     b.HasIndex("ClienteId");
 
-                    b.ToTable("Servicios");
+                    b.HasIndex("ServicioId");
+
+                    b.ToTable("Trabajos");
                 });
 
             modelBuilder.Entity("SistemaControlServiciosLimpieza.Domain.Entities.Asignacion", b =>
@@ -160,18 +188,18 @@ namespace SistemaControlServiciosLimpieza.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("SistemaControlServiciosLimpieza.Domain.Entities.Servicio", "Servicio")
+                    b.HasOne("SistemaControlServiciosLimpieza.Domain.Entities.Trabajo", "Trabajo")
                         .WithMany()
-                        .HasForeignKey("ServicioId")
+                        .HasForeignKey("TrabajoId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Empleado");
 
-                    b.Navigation("Servicio");
+                    b.Navigation("Trabajo");
                 });
 
-            modelBuilder.Entity("SistemaControlServiciosLimpieza.Domain.Entities.Servicio", b =>
+            modelBuilder.Entity("SistemaControlServiciosLimpieza.Domain.Entities.Trabajo", b =>
                 {
                     b.HasOne("SistemaControlServiciosLimpieza.Domain.Entities.Cliente", "Cliente")
                         .WithMany()
@@ -179,7 +207,15 @@ namespace SistemaControlServiciosLimpieza.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("SistemaControlServiciosLimpieza.Domain.Entities.Servicio", "Servicio")
+                        .WithMany()
+                        .HasForeignKey("ServicioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("Cliente");
+
+                    b.Navigation("Servicio");
                 });
 #pragma warning restore 612, 618
         }

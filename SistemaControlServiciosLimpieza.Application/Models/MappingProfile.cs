@@ -20,21 +20,35 @@ namespace SistemaControlServiciosLimpieza.Application.Models
             CreateMap<Servicio, ServicioDto>().ReverseMap();
             CreateMap<CreateServicioDto, Servicio>();
 
-            // Servicio con Cliente
-            CreateMap<Servicio, ServicioWithClienteDto>()
-                .ForMember(dest => dest.ClienteName, opt => opt.MapFrom(src => src.Cliente != null ? src.Cliente.Name : "")
-                );
+            // Trabajo
+            CreateMap<Trabajo, TrabajoDto>()
+                .ForMember(dest => dest.ClienteName,
+                    opt => opt.MapFrom(src =>
+                        src.Cliente != null ? src.Cliente.Name : ""))
+                .ForMember(dest => dest.ServicioName,
+                    opt => opt.MapFrom(src =>
+                        src.Servicio != null ? src.Servicio.Name : ""));
 
-            // Asignacion
+            CreateMap<TrabajoDto, Trabajo>();
+            CreateMap<CreateTrabajoDto, Trabajo>();
+
+            // Asignación
             CreateMap<Asignacion, AsignacionDto>().ReverseMap();
             CreateMap<CreateAsignacionDto, Asignacion>();
 
-            // Asignacion con detalles
+            // Asignación con detalles
             CreateMap<Asignacion, AsignacionWithDetailsDto>()
-                .ForMember(dest => dest.ServicioName, opt => opt.MapFrom(src => src.Servicio != null ? src.Servicio.Name : "")
-                )
-                .ForMember(dest => dest.EmpleadoName, opt => opt.MapFrom(src => src.Empleado != null ? src.Empleado.Name : "")
-                );
+                .ForMember(dest => dest.ClienteName,
+                    opt => opt.MapFrom(src =>
+                        src.Trabajo != null && src.Trabajo.Cliente != null
+                            ? src.Trabajo.Cliente.Name : ""))
+                .ForMember(dest => dest.ServicioName,
+                    opt => opt.MapFrom(src =>
+                        src.Trabajo != null && src.Trabajo.Servicio != null
+                            ? src.Trabajo.Servicio.Name : ""))
+                .ForMember(dest => dest.EmpleadoName,
+                    opt => opt.MapFrom(src =>
+                        src.Empleado != null ? src.Empleado.Name : ""));
         }
     }
 }

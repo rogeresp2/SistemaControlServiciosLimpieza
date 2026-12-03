@@ -8,9 +8,11 @@ namespace SistemaControlServiciosLimpieza.Infrastructure.Repositories
     public class UnitOfWork
     {
         private readonly ApplicationDbContext _context;
+
         public ClienteRepository Clientes { get; }
         public EmpleadoRepository Empleados { get; }
         public ServicioRepository Servicios { get; }
+        public TrabajoRepository Trabajos { get; }
         public AsignacionRepository Asignaciones { get; }
 
         public UnitOfWork(
@@ -18,12 +20,14 @@ namespace SistemaControlServiciosLimpieza.Infrastructure.Repositories
             ClienteRepository clienteRepository,
             EmpleadoRepository empleadoRepository,
             ServicioRepository servicioRepository,
+            TrabajoRepository trabajoRepository,
             AsignacionRepository asignacionRepository)
         {
-            this._context = context;
+            _context = context;
             Clientes = clienteRepository;
             Empleados = empleadoRepository;
             Servicios = servicioRepository;
+            Trabajos = trabajoRepository;
             Asignaciones = asignacionRepository;
         }
 
@@ -36,10 +40,12 @@ namespace SistemaControlServiciosLimpieza.Infrastructure.Repositories
         {
             _context.Database.CommitTransaction();
         }
+
         public void Rollback()
         {
             _context.Database.RollbackTransaction();
         }
+
         public void BeginTransaction()
         {
             _context.Database.BeginTransaction();
