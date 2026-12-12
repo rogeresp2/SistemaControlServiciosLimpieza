@@ -1,0 +1,263 @@
+
+.clientes-page {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.clientes-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-edit,
+.btn-delete {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, opacity 0.2s;
+}
+
+.btn-primary {
+    background: #21865b;
+    color: white;
+}
+
+    .btn-primary:hover {
+        background: #176b47;
+    }
+
+    .btn-primary:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+.btn-secondary {
+    background: #edf2ef;
+    color: #34443b;
+}
+
+    .btn-secondary:hover {
+        background: #dfe9e2;
+    }
+
+.clientes-table-card {
+    background: white;
+    border: 1px solid #e6ebe7;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.clientes-table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 24px;
+    gap: 16px;
+}
+
+    .clientes-table-header h2 {
+        margin: 0 0 5px;
+        font-size: 17px;
+        color: #24352c;
+    }
+
+    .clientes-table-header p {
+        margin: 0;
+        color: #849188;
+        font-size: 13px;
+    }
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.clientes-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+    .clientes-table th {
+        background: #f5f8f6;
+        color: #718078;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        padding: 14px 20px;
+    }
+
+    .clientes-table td {
+        padding: 16px 20px;
+        border-top: 1px solid #edf0ed;
+        color: #536158;
+        font-size: 14px;
+    }
+
+.cliente-name {
+    color: #263a2e !important;
+    font-weight: 600;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-active {
+    background: #e4f5eb;
+    color: #21865b;
+}
+
+.status-inactive {
+    background: #fce9e9;
+    color: #c34b4b;
+}
+
+.table-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-edit,
+.btn-delete {
+    padding: 7px 11px;
+    font-size: 12px;
+}
+
+.btn-edit {
+    background: #e8f2eb;
+    color: #28764e;
+}
+
+.btn-delete {
+    background: #fceaea;
+    color: #bd4545;
+}
+
+.btn-edit:hover {
+    background: #d8eadd;
+}
+
+.btn-delete:hover {
+    background: #f5dada;
+}
+
+.clientes-message {
+    padding: 50px 20px;
+    text-align: center;
+    color: #849188;
+}
+
+.clientes-error {
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: #fceaea;
+    color: #b33d3d;
+    font-size: 14px;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(20, 32, 25, 0.55);
+}
+
+.cliente-modal {
+    width: 100%;
+    max-width: 480px;
+    padding: 26px;
+    border-radius: 14px;
+    background: white;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+    .modal-header h2 {
+        margin: 5px 0 0;
+        color: #263a2e;
+        font-size: 22px;
+    }
+
+.modal-close {
+    border: none;
+    background: transparent;
+    color: #849188;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+    .form-group label {
+        color: #405047;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .form-group input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px;
+        border: 1px solid #dce4de;
+        border-radius: 8px;
+        outline: none;
+        font: inherit;
+        color: #263a2e;
+    }
+
+        .form-group input:focus {
+            border-color: #21865b;
+            box-shadow: 0 0 0 3px rgba(33, 134, 91, 0.1);
+        }
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+@media (max-width: 700px) {
+    .clientes-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .clientes-table-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .table-actions {
+        flex-direction: column;
+    }
+}
